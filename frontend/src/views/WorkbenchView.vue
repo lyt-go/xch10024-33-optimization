@@ -70,6 +70,10 @@
       </tbody>
     </table></div>
 
+    <!-- 现场观察专用工作流：日志复核（读数版本/回执）与定位记录（回执核定） -->
+    <FieldReviewPanel v-if="moduleKey === 'review'" />
+    <FieldLocationPanel v-else-if="moduleKey === 'location'" />
+
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
@@ -94,7 +98,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import {
   createEntry,
@@ -104,6 +108,8 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import FieldReviewPanel from '@/components/FieldReviewPanel.vue'
+import FieldLocationPanel from '@/components/FieldLocationPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -191,4 +197,11 @@ async function reload() {
 }
 
 onMounted(reload)
+
+// 现场复核/定位面板写入回执、核定或纠正后，同步刷新共享模块表格。
+function handleWorkflowChanged() {
+  void reload()
+}
+onMounted(() => window.addEventListener('field-workflow:changed', handleWorkflowChanged))
+onUnmounted(() => window.removeEventListener('field-workflow:changed', handleWorkflowChanged))
 </script>

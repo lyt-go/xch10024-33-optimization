@@ -151,3 +151,151 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+
+/* ===== 重构后的现场观察工作台 ===== */
+.desk-links {
+  float: right;
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.desk-links a {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 4px 2px;
+}
+.desk-links a:hover {
+  text-decoration: underline;
+}
+.status-line:empty {
+  display: none;
+}
+.draft-banner {
+  background: #eef6ee;
+  border: 1px solid #b9d4b4;
+  color: #27503f;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.location-box {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 12px 14px 10px;
+  margin: 14px 0 6px;
+}
+.location-box legend {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 6px;
+}
+.location-readout {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.location-readout[data-state="locating"] {
+  color: #8a5a17;
+}
+.location-readout[data-state="error"] {
+  color: #a22b28;
+}
+.location-readout[data-state="revoked"] {
+  color: var(--muted);
+}
+.location-hint,
+.export-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  line-height: 1.55;
+}
+.ghost-btn {
+  background: #fff;
+  color: #8a3b2e;
+  border: 1px solid #d8a79e;
+}
+.ghost-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0 0;
+}
+.save-btn {
+  min-width: 168px;
+}
+.save-btn[data-busy="true"] {
+  opacity: 0.75;
+}
+.save-hint {
+  font-size: 13px;
+  color: var(--muted);
+  flex: 1 1 200px;
+}
+.logs-head {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.logs-head h2 {
+  margin: 0;
+}
+.log-list .log-item {
+  position: relative;
+}
+.log-title {
+  display: block;
+  font-size: 16px;
+}
+.log-note {
+  white-space: pre-wrap;
+  margin: 4px 0;
+}
+.log-meta {
+  display: block;
+}
+.log-item-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0;
+  min-height: auto;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link-as-button {
+  display: inline-flex;
+  align-items: center;
+}
+.log-empty {
+  color: var(--muted);
+  margin: 8px 0;
+}
+@media (max-width: 520px) {
+  .desk-links {
+    float: none;
+    margin-bottom: 10px;
+  }
+  .save-btn {
+    width: 100%;
+  }
+}

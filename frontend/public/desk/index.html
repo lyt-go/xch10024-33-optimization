@@ -1,32 +1,109 @@
-<!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#166554"><title>野簿 · 现场记录</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/site">业务模块</a><h1>野簿 · 现场记录</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
-<output id="status" aria-live="polite"></output><section>
-  <h2>现场观察</h2>
-  <form id="form">
-    <label
-      >点位名称<input
-        id="site"
-        required
-        maxlength="80"
-        autocomplete="off"
-        placeholder="例如：南坡二号样点" /></label
-    ><label
-      >观察笔记<textarea id="note" required maxlength="3000"></textarea>
-    </label>
-    <div class="controls">
-      <button id="locate" class="secondary" type="button">记录当前位置</button
-      ><small id="location"></small>
-    </div>
-    <p><button>保存到本机</button></p>
-  </form>
-</section>
-<section>
-  <div class="controls">
-    <h2>本机日志</h2>
-    <button id="export" class="secondary">导出日志</button>
-  </div>
-  <div id="items"></div>
-</section>
-</main><script type="module" src="./main.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#166554" />
+    <title>野簿 · 现场记录（移动工作台）</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="stylesheet" href="./desk.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <nav class="desk-links" aria-label="模块入口">
+          <a href="/site">业务模块</a>
+          <a href="/review">日志复核</a>
+          <a href="/location">定位记录</a>
+        </nav>
+        <h1>野簿 · 现场记录</h1>
+        <p>
+          用手机记录点位与观察。每一份草稿都有独立编号，定位请求只认发起时所属的草稿；
+          保存后的日志与未完成的下一稿互不串位，退出重开仍可续写。
+        </p>
+      </header>
+
+      <output id="status" class="status-line" aria-live="polite" data-testid="status"></output>
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">现场观察</h2>
+        <p id="draft-banner" class="draft-banner" data-testid="draft-banner" hidden></p>
+        <form id="form" novalidate>
+          <label
+            >点位名称
+            <input
+              id="site"
+              name="site"
+              required
+              maxlength="80"
+              autocomplete="off"
+              data-testid="site-input"
+              placeholder="例如：北坡笔记 / 南坡二号样点（手工点位直接填写）"
+          /></label>
+          <label
+            >观察笔记
+            <textarea
+              id="note"
+              name="note"
+              required
+              maxlength="3000"
+              data-testid="note-input"
+              placeholder="记录本次观察的内容…"
+            ></textarea>
+          </label>
+
+          <fieldset class="location-box" data-testid="location-box">
+            <legend>位置（仅属于当前草稿）</legend>
+            <div class="controls">
+              <button
+                id="locate"
+                class="secondary"
+                type="button"
+                data-testid="locate-button"
+                aria-describedby="location location-hint"
+              >
+                记录当前位置
+              </button>
+              <button
+                id="undo-location"
+                class="ghost-btn"
+                type="button"
+                data-testid="undo-locate"
+                disabled
+              >
+                撤销定位
+              </button>
+              <small id="location" class="location-readout" data-testid="location-readout">尚未定位</small>
+            </div>
+            <p id="location-hint" class="location-hint" data-testid="location-hint">
+              定位结果按草稿编号接收：上一笔保存前发起的定位迟到时，不会写进正在填写的新草稿。
+              撤销定位后迟到的结果也不会再补坐标；没有坐标时可手工填写点位名称后直接保存。
+            </p>
+          </fieldset>
+
+          <p class="form-actions">
+            <button id="save" class="primary save-btn" type="submit" data-testid="save-observation">
+              保存到本机
+            </button>
+            <span id="save-hint" class="save-hint" data-testid="save-hint"></span>
+          </p>
+        </form>
+      </section>
+
+      <section aria-labelledby="logs-title">
+        <div class="controls logs-head">
+          <h2 id="logs-title">本机日志</h2>
+          <button id="export" class="secondary" type="button" data-testid="export-logs">
+            导出日志
+          </button>
+        </div>
+        <p class="export-note" data-testid="export-note">
+          导出为 JSON 文件，只读取已经确认保存到本机的观察，按保存时间倒序，原有 JSON 字段保持可用。
+        </p>
+        <div id="items" class="log-list" data-testid="log-list"></div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

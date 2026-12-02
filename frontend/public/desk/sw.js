@@ -1,10 +1,12 @@
 const prefix = `field-notebook:${self.registration.scope}:`;
-const cacheName = prefix + "0c98cae471f05f4d";
+const cacheName = prefix + "desk-refactor-20261202-v3";
 const assets = [
   "./index.html",
   "./desk.css",
   "./main.js",
   "./client.js",
+  "./desk-model.js",
+  "./desk-db.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
